@@ -1,0 +1,40 @@
+.cf-box { position: relative; padding: 40px; border-radius: 20px; background: var(--tint); }
+.cf { display: flex; flex-direction: column; gap: 16px; }
+.cf fieldset { margin: 0; padding: 0; border: 0; }
+.cf legend { margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.cf-toggle { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.cf-toggle button { min-height: 48px; border-radius: 10px; border: 1px solid #D8D8E0; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; cursor: pointer; }
+.cf-toggle button[aria-pressed="true"] { border: 2px solid var(--spring); background: #EEE9FB; color: var(--spring); }
+.cf > label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+.cf input[type="text"], .cf input[type="email"], .cf input[type="tel"], .cf textarea {
+  min-height: 48px; padding: 0 14px; border: 1px solid #D8D8E0; border-radius: 8px; background: #fff;
+  font: inherit; font-weight: 400; font-size: 16px; color: var(--ink);
+}
+.cf textarea { padding: 12px 14px; resize: vertical; }
+.cf input:focus, .cf textarea:focus { outline: 2px solid var(--spring); outline-offset: 0; border-color: var(--spring); }
+.cf-files { display: flex; flex-direction: column; gap: 6px; }
+.cf-lbl { font-size: 14px; font-weight: 600; }
+.cf-lbl span { font-weight: 400; color: var(--sub); }
+.cf-drop { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 12px 16px; border: 1.5px dashed #BDB6D9; border-radius: 10px; background: #fff; cursor: pointer; }
+.cf-drop:hover { border-color: var(--spring); }
+.cf-drop:focus-within { outline: 3px solid var(--spring); outline-offset: 2px; }
+.cf-drop > span { display: flex; flex-direction: column; }
+.cf-drop strong { font-size: 15px; font-weight: 600; }
+.cf-drop span span { font-size: 13px; color: var(--sub); }
+.cf-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cf-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 8px; background: #fff; font-size: 14px; }
+.cf-list li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cf-list button { border: 0; background: none; color: var(--spring); font-weight: 600; cursor: pointer; min-height: 32px; }
+.cf-error { margin: 0; padding: 12px 14px; border-radius: 8px; background: #FDECEC; color: #9B1C1C; font-size: 14px; }
+.cf .btn { width: 100%; min-height: 56px; }
+.cf .btn[disabled] { opacity: .7; cursor: wait; }
+.cf-fine { margin: 0; font-size: 13px; line-height: 1.5; color: var(--sub); }
+.support-faq-h { font-size: 56px; }
+.qa-sm { border-bottom: 1px solid #E2E2EA; }
+.qa-sm summary { min-height: 64px; font-family: var(--body); font-size: 18px; font-weight: 600; }
+.qa-sm p { max-width: 720px; padding-bottom: 20px; font-size: 16px; line-height: 1.6; }
+@media (max-width: 860px) {
+  .cf-box { padding: 24px 20px; }
+  .support-faq-h { font-size: 36px; }
+  .qa-sm summary { font-size: 16px; }
+}
