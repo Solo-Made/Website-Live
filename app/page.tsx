@@ -257,7 +257,7 @@ export default function Home() {
             <div>
               <p className="lbl">Prijs</p>
               <p className="price-num">€35</p>
-              <h2 className="big">Per maand.<br className="only-lg" /> Alles erin.</h2>
+              <h2 className="big">Per maand.<br className="only-lg" /> <span className="acc">All-in.</span></h2>
               <p className="price-sub">Excl. btw. Of €300 per jaar. Opzeggen wanneer je wilt.</p>
             </div>
             <div>
