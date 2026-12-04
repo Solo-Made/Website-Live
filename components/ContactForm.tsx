@@ -67,12 +67,8 @@ export default function ContactForm() {
     return (
       <div className="cf-box" role="status">
         <p className="lbl">Verstuurd</p>
-        <h2 className="big" style={{ marginTop: 20, fontSize: "clamp(36px, 4vw, 48px)" }}>Bedankt,<br />we hebben je vraag.</h2>
-        <p style={{ margin: "20px 0 0", fontSize: 17, lineHeight: 1.6, color: "var(--sub)" }}>
-          {mode === "bel"
-            ? "We bellen je op een werkdag terug. Je krijgt ook een bevestiging per mail."
-            : "Je krijgt zo snel mogelijk antwoord per mail. Je krijgt ook een bevestiging in je inbox."}
-        </p>
+        <h2 className="big" style={{ marginTop: 20, fontSize: "clamp(36px, 4vw, 48px)" }}>Bedankt, we hebben<br />je vraag ontvangen.</h2>
+        <p style={{ margin: "20px 0 0", fontSize: 17, lineHeight: 1.6, color: "var(--sub)" }}>We nemen z.s.m. contact op.</p>
         <button type="button" className="btn btn-line" style={{ marginTop: 28, minHeight: 48 }} onClick={() => { formRef.current?.reset(); setFiles([]); started.current = Date.now(); setState("open"); }}>
           Nog een vraag stellen
         </button>
