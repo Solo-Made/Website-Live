@@ -257,7 +257,7 @@ export default function Home() {
             <div>
               <p className="lbl">Prijs</p>
               <p className="price-num">€35</p>
-              <h2 className="big">Per maand.<br className="only-lg" /> <span className="acc">All-in.</span></h2>
+              <h2 className="big price-h"><span>Per maand</span><br /><span className="acc allin">All-in</span></h2>
               <p className="price-sub">Excl. btw. Of €300 per jaar. Opzeggen wanneer je wilt.</p>
             </div>
             <div>
@@ -276,7 +276,7 @@ export default function Home() {
           <div className="wrap faq-grid">
             <div>
               <h2 className="big">Nog<br className="only-lg" /> vragen?</h2>
-              <p className="intro"><a href="/support" className="lnk">Stel je vraag</a> via het formulier.<br className="only-lg" /> We mailen je terug, of bellen als je dat liever hebt.</p>
+              <p className="intro">Staat je vraag er niet bij? <a href="/support" className="lnk">Vraag deze dan hier</a>.<br className="only-lg" /> We mailen je terug of bellen als je dat liever hebt.</p>
             </div>
             <div className="faq-list">
               {FAQS.map(([q, a], i) => (
