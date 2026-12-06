@@ -52,7 +52,10 @@ const factors: [string, string, string][] = [
 ];
 
 const tarieven: [string, string, string][] = [
+  ["Kozijn, tot 10 cm", "m¹", eur(12.5)],
   ["Kozijn, 10–20 cm", "m¹", eur(T_KOZIJN)],
+  ["Kozijn, 20–30 cm", "m¹", eur(19.5)],
+  ["Kozijn, 30 cm en meer", "m²", eur(65)],
   [RAAM.vast.label, "m¹", eur(RAAM.vast.t)],
   [RAAM.draai.label, "m¹", eur(RAAM.draai.t)],
   [RAAM.kiep.label, "m¹", eur(RAAM.kiep.t)],
