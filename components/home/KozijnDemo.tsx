@@ -2,27 +2,16 @@
 
 import { useState } from "react";
 import "./kozijn.css";
+import { RAAM, T_KOZIJN, T_ROEDE, T_RABAT, nl, eur, type Raam } from "@/lib/kozijn-tarieven";
 
-// Standaardtarieven van een nieuw account, buitenwerk, 2 lagen
-// (backend pricing.service.ts getDefaultPaintItemsData). Berekening volgt
+// Tarieven en bron: lib/kozijn-tarieven.ts. Berekening volgt
 // kozijn_berekening.dart: kozijn = omtrek + stijlen (m¹, dikte 10–20 cm),
 // raam = omtrek van het vak (m¹), roeden = horizontaal × breedte +
 // verticaal × hoogte (m¹), rabatdelen = oppervlak (m²).
-type Raam = "vast" | "draai" | "kiep";
 type Vak = { soort: "raam"; raam: Raam; rh: number; rv: number } | { soort: "rabat" } | null;
 
-const RAAM: Record<Raam, { label: string; t: number }> = {
-  vast: { label: "Vast raam", t: 17.0 },
-  draai: { label: "Draairaam", t: 17.5 },
-  kiep: { label: "Draai-kiepraam", t: 17.5 },
-};
-const T_KOZIJN = 15.3;
-const T_ROEDE = 14.6;
-const T_RABAT = 55.0;
 const MAX_ROEDEN = 4;
 
-const nl = (n: number) => n.toLocaleString("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const eur = (n: number) => "€ " + nl(n);
 const clamp = (v: string, lo: number, hi: number) => {
   const n = parseFloat(String(v).replace(",", "."));
   return isNaN(n) ? lo : Math.min(hi, Math.max(lo, n));
@@ -48,7 +37,13 @@ function Stepper({ label, value, onChange, min, max }: { label: string; value: n
   );
 }
 
-export default function KozijnDemo() {
+const FINE = "Standaardtarieven voor buitenwerk, 2 lagen, kozijndikte 10–20 cm, excl. btw. In de app reken je met je eigen prijzen.";
+
+export default function KozijnDemo({
+  ctaHref = "#download",
+  ctaLabel = "Maak er een offerte van",
+  fine = FINE,
+}: { ctaHref?: string; ctaLabel?: string; fine?: string } = {}) {
   const [n, setN] = useState(3);
   const [b, setB] = useState("300");
   const [h, setH] = useState("150");
@@ -206,8 +201,8 @@ export default function KozijnDemo() {
             <div key={r.label} className="kd-row"><span>{r.label}</span><span className="q">{r.qty}</span><span className="p">{r.price}</span></div>
           ))}
         </div>
-        <p className="kd-fine">Standaardtarieven voor buitenwerk, 2 lagen, kozijndikte 10–20 cm, excl. btw. In de app reken je met je eigen prijzen.</p>
-        <a href="#download" className="btn">Maak er een offerte van</a>
+        <p className="kd-fine">{fine}</p>
+        <a href={ctaHref} className="btn">{ctaLabel}</a>
       </div>
     </div>
   );
