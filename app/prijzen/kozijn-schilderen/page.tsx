@@ -120,6 +120,7 @@ export default function KozijnSchilderen() {
             <li>Het kozijn op dikte, elk met een eigen prijs.</li>
             <li>Alle tarieven pas je zelf aan.</li>
           </ul>
+          <p className="pr-link"><a href="/prijzen/schilderwerk-per-m2">Weet je je prijs per meter niet? Reken hem om vanuit je stukprijs →</a></p>
         </div>
         <div>
           <table className="pr-table pr-table-lagen">

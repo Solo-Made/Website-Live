@@ -72,3 +72,40 @@
   .pr-faq .qa summary { font-size: 16px; }
   .pr-faq .qa p { font-size: 15px; }
 }
+
+/* Omrekentool: stukprijs naar prijs per m² of m¹ */
+.om { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; margin-top: 48px; }
+.om-in, .om-out { border-radius: 24px; padding: 40px; }
+.om-in { background: var(--tint); }
+.om-out { background: var(--rain, #242447); color: #fff; display: flex; flex-direction: column; }
+.om-step { margin: 28px 0 12px; font-size: 15px; font-weight: 600; }
+.om-step:first-child { margin-top: 0; }
+.om-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.om-chips button, .om-seg button { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D8D8E0; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; cursor: pointer; }
+.om-chips button.on, .om-seg button.on { border-color: var(--spring); background: #EEE9FB; color: var(--spring); }
+.om-field { display: grid; grid-template-columns: 1fr 180px; align-items: center; gap: 12px; margin-top: 8px; font-size: 15px; }
+.om-input { display: flex; align-items: center; gap: 6px; height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #D8D8E0; background: #fff; }
+.om-input input { width: 100%; min-width: 0; border: 0; background: transparent; font-family: var(--mono); font-size: 16px; color: var(--ink); text-align: right; -moz-appearance: textfield; }
+.om-input input::-webkit-outer-spin-button, .om-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.om-input span { font-family: var(--mono); font-size: 13px; color: var(--sub); }
+.om-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.om-seg button { padding: 0 8px; }
+.om-res-lbl { margin: 0; font-size: 15px; color: rgba(255,255,255,.7); }
+.om-res { margin: 8px 0 32px; font-family: var(--mono); font-size: clamp(40px, 5vw, 64px); line-height: 1; }
+.om-sum { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.15); font-size: 15px; }
+.om-sum span:last-child { font-family: var(--mono); }
+.om-sum-tot { font-weight: 600; border-bottom: 0; }
+.om-hoe { margin: 24px 0 0; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.8); }
+.om-fine { margin: auto 0 0; padding-top: 24px; font-size: 13px; color: rgba(255,255,255,.55); }
+.pr-link { margin-top: 24px; font-size: 16px; }
+.pr-link a { color: var(--spring); font-weight: 600; }
+@media (max-width: 860px) {
+  .om { grid-template-columns: minmax(0,1fr); }
+  .om-in, .om-out { padding: 28px 20px; }
+  .om-field { grid-template-columns: 1fr 150px; }
+}
+.om-res-leeg { font-family: var(--sans); font-size: 24px; line-height: 1.3; color: rgba(255,255,255,.75); margin-top: 16px; }
+@media (max-width: 860px) { .om-res-leeg { font-size: 20px; } }
+.om-seg button { white-space: nowrap; }
+.pr-link-licht a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 860px) { .om-seg button { font-size: 14px; padding: 0 6px; } }
