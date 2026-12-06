@@ -28,21 +28,6 @@ export const metadata: Metadata = {
 const FINE =
   "Standaardtarieven in Calcuu voor een nieuw account, buitenwerk, 2 lagen, kozijndikte 10–20 cm, excl. btw. In de app reken je met je eigen prijzen.";
 
-// Rekenvoorbeeld: hetzelfde kozijn als op de app-schermafbeelding.
-// 270 × 150 cm, 3 vakken: draairaam, rabatdelen, draairaam.
-const vb = (() => {
-  const b = 2.7, h = 1.5, n = 3, vakB = b / n;
-  const kozijnM = 2 * (b + h) + (n - 1) * h;
-  const raamM = 2 * 2 * (vakB + h);
-  const rabatM2 = vakB * h;
-  const rows = [
-    { label: "Kozijn", qty: `${nl(kozijnM)} m¹ × ${eur(T_KOZIJN)}`, p: kozijnM * T_KOZIJN },
-    { label: "2 draairamen", qty: `${nl(raamM)} m¹ × ${eur(RAAM.draai.t)}`, p: raamM * RAAM.draai.t },
-    { label: "Rabatdelen", qty: `${nl(rabatM2)} m² × ${eur(T_RABAT)}`, p: rabatM2 * T_RABAT },
-  ];
-  return { rows, total: rows.reduce((s, r) => s + r.p, 0) };
-})();
-
 const factors: [string, string, string][] = [
   ["01", "Omtrek van het kozijn", `Het kozijn reken je per strekkende meter (m¹): de omtrek plus de tussenstijlen. Een kozijn van 300 × 150 cm met 3 vakken is 12,00 m¹.`],
   ["02", "Type raam", `Elk raam rekent per meter omtrek van het vak. Een draairaam of draai-kiepraam heeft meer werk dan een vast raam en een eigen tarief.`],
@@ -51,16 +36,19 @@ const factors: [string, string, string][] = [
   ["05", "Rabatdelen en vlakke delen", `Een vak met rabatdelen is een vlak, geen lijn. Dat reken je per m²: breedte × hoogte van het vak.`],
 ];
 
-const tarieven: [string, string, string][] = [
-  ["Kozijn, tot 10 cm", "m¹", eur(12.5)],
-  ["Kozijn, 10–20 cm", "m¹", eur(T_KOZIJN)],
-  ["Kozijn, 20–30 cm", "m¹", eur(19.5)],
-  ["Kozijn, 30 cm en meer", "m²", eur(65)],
-  [RAAM.vast.label, "m¹", eur(RAAM.vast.t)],
-  [RAAM.draai.label, "m¹", eur(RAAM.draai.t)],
-  [RAAM.kiep.label, "m¹", eur(RAAM.kiep.t)],
-  ["Roeden", "m¹", eur(T_ROEDE)],
-  ["Rabatdelen", "m²", eur(T_RABAT)],
+// [onderdeel, eenheid, 1 laag, 2 lagen] — bron: pricing.service.ts, OUTSIDE.
+const kozijnRijen: [string, string, number, number][] = [
+  ["Tot 10 cm", "m¹", 5.4, 12.5],
+  ["10–20 cm", "m¹", 6.8, 15.3],
+  ["20–30 cm", "m¹", 8.3, 19.5],
+  ["30 cm en meer", "m²", 35, 65],
+];
+const vakRijen: [string, string, number, number][] = [
+  [RAAM.vast.label, "m¹", 9, RAAM.vast.t],
+  [RAAM.draai.label, "m¹", 10.5, RAAM.draai.t],
+  [RAAM.kiep.label, "m¹", 11, RAAM.kiep.t],
+  ["Roeden", "m¹", 8.5, T_ROEDE],
+  ["Rabatdelen", "m²", 32.5, T_RABAT],
 ];
 
 const faqs: [string, string][] = [
@@ -125,39 +113,34 @@ export default function KozijnSchilderen() {
           <p className="lbl">Voorbeeldtarieven</p>
           <h2 id="tarief-h" className="big pr-h2">Tarieven<br />in de tool</h2>
           <p className="pr-text">
-            Dit zijn de tarieven waarmee een nieuw account in Calcuu start. Geen marktprijs en geen gemiddelde: elke schilder stelt in de app zijn eigen prijzen in.
+            Hiermee start een nieuw account in Calcuu. Geen marktprijs: in de app zet je je eigen prijzen.
           </p>
-          <table className="pr-table">
+          <ul className="pr-points">
+            <li>Een prijs voor 1 laag en voor 2 lagen.</li>
+            <li>Het kozijn op dikte, elk met een eigen prijs.</li>
+            <li>Alle tarieven pas je zelf aan.</li>
+          </ul>
+        </div>
+        <div>
+          <table className="pr-table pr-table-lagen">
             <thead>
-              <tr><th scope="col">Onderdeel</th><th scope="col">Per</th><th scope="col">Tarief</th></tr>
+              <tr><th scope="col">Kozijn</th><th scope="col">1 laag</th><th scope="col">2 lagen</th></tr>
             </thead>
             <tbody>
-              {tarieven.map(([o, e, t]) => (
-                <tr key={o}><td>{o}</td><td>{e}</td><td>{t}</td></tr>
+              {kozijnRijen.map(([o, e, l1, l2]) => (
+                <tr key={o}><td>{o} <span className="eh">per {e}</span></td><td>{eur(l1)}</td><td>{eur(l2)}</td></tr>
+              ))}
+            </tbody>
+            <thead>
+              <tr><th scope="col">Ramen en vakken</th><th scope="col">1 laag</th><th scope="col">2 lagen</th></tr>
+            </thead>
+            <tbody>
+              {vakRijen.map(([o, e, l1, l2]) => (
+                <tr key={o}><td>{o} <span className="eh">per {e}</span></td><td>{eur(l1)}</td><td>{eur(l2)}</td></tr>
               ))}
             </tbody>
           </table>
-          <p className="pr-fine">Buitenwerk, 2 lagen, excl. btw.</p>
-        </div>
-        <div>
-          <p className="lbl">Rekenvoorbeeld</p>
-          <h2 className="big pr-h2">270 × 150 cm,<br />3 vakken</h2>
-          <p className="pr-text">Twee draairamen met rabatdelen ertussen. Hetzelfde kozijn als in de app hieronder.</p>
-          <div className="pr-calc">
-            {vb.rows.map((r) => (
-              <div className="pr-calc-row" key={r.label}>
-                <span>{r.label}</span>
-                <span className="q">{r.qty}</span>
-                <span className="p">{eur(r.p)}</span>
-              </div>
-            ))}
-            <div className="pr-calc-row pr-calc-total">
-              <span>Totaal</span>
-              <span className="q" />
-              <span className="p">{eur(vb.total)}</span>
-            </div>
-          </div>
-          <p className="pr-fine">Kozijn: 2 × (2,70 + 1,50) + 2 tussenstijlen × 1,50 = 11,40 m¹.</p>
+          <p className="pr-fine">Buitenwerk, excl. btw. De rekentool rekent met 2 lagen en kozijndikte 10–20 cm.</p>
         </div>
       </section>
 
