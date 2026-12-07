@@ -24,10 +24,10 @@ export const metadata: Metadata = {
 };
 
 const stappen: [string, string, string][] = [
-  ["01", "Binnenwerk", "Teken de ruimte terwijl je erin staat. Met Totaal binnen neem je plafond, muren, ramen en deuren in één keer op."],
-  ["02", "Buitenwerk", "Per gevel: kozijnen met ramen en roeden, deuren, boeidelen en gootlijsten. De meters en m² staan direct klaar."],
-  ["03", "Jouw prijzen", "Onder Prijzen en uren zet je je tarieven per onderdeel, voor 1 laag en voor 2 lagen, en je uurlonen."],
-  ["04", "Naar de offerte", "Wat je hebt opgenomen gaat zo de offerte in. Elke regel kun je controleren en aanpassen voordat hij weggaat."],
+  ["01", "Binnenwerk", "Teken de ruimte op je mobiel, met de onderdelen die erbij horen. De app rekent plafond, muren, ramen, deuren en plinten in één keer uit."],
+  ["02", "Buitenwerk", "Per gevelzijde worden de kozijnen, ramen, deuren en gootlijsten direct uitgerekend, per m² of per strekkende meter."],
+  ["03", "Jouw prijzen", "In de instellingen pas je je uurtarief en de tarieven per onderdeel te allen tijde aan. Voor 1 laag en voor 2 lagen schilderwerk."],
+  ["04", "Naar de offerte", "Wat je hebt opgenomen, komt letterlijk zo in de offerte te staan. Voordat je de offerte verstuurt, kun je hem altijd nog aanpassen."],
 ];
 
 const tools: [string, string][] = [
@@ -45,7 +45,7 @@ const links: [string, string][] = [
 const faqs: [string, string][] = [
   [
     "Met welke prijzen rekent Calcuu?",
-    "Een nieuw account start met standaardtarieven. Die vervang je door je eigen prijzen onder Instellingen > Prijzen en uren. Nieuwe calculaties rekenen daarna met jouw bedragen.",
+    "De app start met standaardprijzen. Die verander je altijd naar je eigen prijzen onder Instellingen > Prijzen en uren. Nieuwe calculaties rekenen daarna met jouw bedragen.",
   ],
   [
     "Hoe nauwkeurig rekent Calcuu?",
@@ -74,7 +74,7 @@ export default function CalculatieApp() {
         <p className="lbl">Functies · calculatie</p>
         <h1 className="big pr-h1 pr-h1-s">Calculatie-app<br /><span className="acc">voor schilders</span></h1>
         <p className="lead pr-intro">
-          Het digitale gereedschap van de schilder. Je neemt het werk op locatie op en Calcuu rekent met jouw prijzen. Minder rekenwerk aan de keukentafel.
+          Het digitale gereedschap van de schilder. Neem het werk op locatie op met de Calcuu-app: die rekent alles uit met jouw prijzen. Minder rekenwerk achter het bureau, meer vrije tijd voor jezelf.
         </p>
       </section>
 
@@ -99,7 +99,7 @@ export default function CalculatieApp() {
           <p className="lbl">Reken het zelf na</p>
           <h2 id="reken-h" className="big pr-h2">Zo rekent<br />de app</h2>
           <p className="pr-text">
-            Op deze pagina's reken je met dezelfde regels en de standaardtarieven waarmee een nieuw account start. Geen marktprijs: in de app zet je je eigen prijzen.
+            Overal reken je met dezelfde standaardprijzen. Die verander je altijd naar je eigen prijzen.
           </p>
         </div>
         <div>

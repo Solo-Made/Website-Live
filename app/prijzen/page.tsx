@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SubPage } from "@/components/SubPage";
 import { eur } from "@/lib/kozijn-tarieven";
-import { DEUR, KOZIJN_BUITEN, LIJST, PLAFOND, PLINTEN, WANDEN } from "@/lib/tarieven";
+import { DEUR, KOZIJN_BUITEN, BOEIDEEL_M1, PLAFOND, PLINTEN, WANDEN } from "@/lib/tarieven";
 import { SITE_URL } from "@/lib/site";
 import "./prijzen.css";
 
@@ -39,13 +39,13 @@ const rijen: [string, string, number, number][] = [
   [PLINTEN.label, "m¹", PLINTEN.l1, PLINTEN.l2],
   ["Binnendeur, vlak", "m²", DEUR.binnen.vlak.l1, DEUR.binnen.vlak.l2],
   [KOZIJN_BUITEN.label, "m¹", KOZIJN_BUITEN.l1, KOZIJN_BUITEN.l2],
-  [LIJST.boeideel.label, "m²", LIJST.boeideel.l1, LIJST.boeideel.l2],
+  [BOEIDEEL_M1.label, "m¹", BOEIDEEL_M1.l1, BOEIDEEL_M1.l2],
 ];
 
 const faqs: [string, string][] = [
   [
     "Zijn dit marktprijzen?",
-    "Nee. Het zijn de standaardtarieven waarmee een nieuw Calcuu-account start, excl. btw. Elke schilder zet in de app zijn eigen prijzen.",
+    "Nee. Het zijn basisprijzen, excl. btw. Ze zijn te allen tijde aan te passen in de app, naar je eigen prijzen.",
   ],
   [
     "Wanneer reken ik per m² en wanneer per meter?",
@@ -74,7 +74,7 @@ export default function Prijzen() {
         <p className="lbl">Prijzen</p>
         <h1 className="big pr-h1 pr-h1-s">Prijzen<br /><span className="acc">schilderwerk</span></h1>
         <p className="lead pr-intro">
-          Wat kost een kozijn, een deur of een boeideel? Reken het uit met de tarieven uit de Calcuu-app. Per m² of per meter, excl. btw.
+          Wat kost een kozijn, een deur of een boeideel? Reken het uit met de tarieven uit de Calcuu-app. Per m² of per meter, excl. btw. De prijzen zijn een voorbeeld: in de app verander je ze altijd naar je eigen prijzen.
         </p>
       </section>
 
@@ -96,10 +96,10 @@ export default function Prijzen() {
 
       <section className="wrap pr-sec pr-cols" aria-labelledby="tarief-h">
         <div>
-          <p className="lbl">Standaardtarieven</p>
-          <h2 id="tarief-h" className="big pr-h2">Waar een<br />account mee start</h2>
+          <p className="lbl">Voorbeeldprijzen</p>
+          <h2 id="tarief-h" className="big pr-h2">Basis<br />prijzen</h2>
           <p className="pr-text">
-            Een greep uit de tarieven waarmee een nieuw account in Calcuu start. Geen marktprijs: in de app zet je je eigen prijzen.
+            Dit zijn de basisprijzen, te allen tijde aanpasbaar in de app.
           </p>
           <ul className="pr-points">
             <li>Een prijs voor 1 laag en voor 2 lagen.</li>

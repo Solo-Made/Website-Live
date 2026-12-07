@@ -55,6 +55,12 @@ export const LIJST: Record<LijstType, Tarief & { hoogteCm: number; maat: string 
   gootMet: { label: "Gootlijst met klossen", l1: 42, l2: 57, hoogteCm: 50, maat: "Hoogte + diepte" },
 };
 
+// Boeideel tot 30 cm hoog: per strekkende meter (m¹). Daarboven per m² (LIJST).
+// 2 lagen: € 25 per m¹, opgegeven door Patrik (7 dec 2026). 1 laag: zelfde
+// verhouding als het m²-tarief (35/50), nog te bevestigen.
+export const BOEIDEEL_M1: Tarief = { label: "Boeideel tot 30 cm", l1: 17.5, l2: 25 };
+export const GRENS_M1_CM = 30;
+
 // per m²
 export const WANDEN: Tarief = { label: "Wanden", l1: 10, l2: 15 };
 export const PLAFOND: Tarief = { label: "Plafond", l1: 11, l2: 16 };
@@ -64,4 +70,4 @@ export const PLINTEN: Tarief = { label: "Plinten", l1: 7, l2: 10 };
 export const KOZIJN_BUITEN: Tarief = { label: "Kozijn buiten, 10–20 cm", l1: 6.8, l2: 15.3 };
 
 export const FINE_STANDAARD =
-  "Standaardtarieven in Calcuu voor een nieuw account, excl. btw. In de app reken je met je eigen prijzen.";
+  "Standaardprijzen in de Calcuu-app, excl. btw. Je past ze altijd aan naar je eigen prijzen.";

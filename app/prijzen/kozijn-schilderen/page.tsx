@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 const FINE =
-  "Standaardtarieven in Calcuu voor een nieuw account, buitenwerk, 2 lagen, kozijndikte 10–20 cm, excl. btw. In de app reken je met je eigen prijzen.";
+  "Standaardprijzen in de Calcuu-app, buitenwerk, 2 lagen, kozijndikte 10–20 cm, excl. btw. In de app reken je met je eigen prijzen.";
 
 const factors: [string, string, string][] = [
   ["01", "Omtrek van het kozijn", `Het kozijn reken je per strekkende meter (m¹): de omtrek plus de tussenstijlen. Een kozijn van 300 × 150 cm met 3 vakken is 12,00 m¹.`],
@@ -58,7 +58,7 @@ const faqs: [string, string][] = [
   ],
   [
     "Zijn dit marktprijzen?",
-    "Nee. Het zijn de standaardtarieven waarmee een nieuw Calcuu-account start: buitenwerk, 2 lagen, excl. btw. Je past ze in de app aan naar je eigen prijzen.",
+    "Nee. Het zijn de standaardprijzen als je de app voor het eerst gebruikt: buitenwerk, 2 lagen, excl. btw. Je past ze in de app aan naar je eigen prijzen.",
   ],
   [
     "Hoe tel ik roeden mee in de prijs?",
@@ -83,7 +83,7 @@ export default function KozijnSchilderen() {
         <p className="lbl">Prijzen · buitenwerk</p>
         <h1 className="big pr-h1">Kozijn schilderen:<br /><span className="acc">prijs per meter</span></h1>
         <p className="lead pr-intro">
-          Wat kost het schilderen van een kozijn? Teken het hieronder na, kies per vak een raam of rabatdelen en zie direct de prijs. Gerekend zoals in de Calcuu-app.
+          Wat kost het schilderen van een kozijn? Teken het hieronder na, kies per vak een raam of rabatdelen en zie direct de prijs. Gerekend zoals in de Calcuu-app. De prijzen zijn een voorbeeld: in de app pas je de prijs per m² en per m¹ altijd aan naar je eigen prijzen.
         </p>
       </section>
 
@@ -111,16 +111,16 @@ export default function KozijnSchilderen() {
       <section className="wrap pr-sec pr-cols" aria-labelledby="tarief-h">
         <div>
           <p className="lbl">Voorbeeldtarieven</p>
-          <h2 id="tarief-h" className="big pr-h2">Tarieven<br />in de tool</h2>
+          <h2 id="tarief-h" className="big pr-h2">Standaard<br />prijzen</h2>
           <p className="pr-text">
-            Hiermee start een nieuw account in Calcuu. Geen marktprijs: in de app zet je je eigen prijzen.
+            Dit zijn de standaardprijzen als je de app voor het eerst gebruikt. Je past ze altijd aan naar je eigen prijzen.
           </p>
           <ul className="pr-points">
             <li>Een prijs voor 1 laag en voor 2 lagen.</li>
             <li>Het kozijn op dikte, elk met een eigen prijs.</li>
             <li>Alle tarieven pas je zelf aan.</li>
           </ul>
-          <p className="pr-link"><a href="/prijzen/schilderwerk-per-m2">Weet je je prijs per meter niet? Reken hem om vanuit je stukprijs →</a></p>
+          <p className="pr-link"><a href="/prijzen/schilderwerk-per-m2">Reken je zelf per stuk? Zet je stukprijs hier om naar m² of m¹ →</a></p>
         </div>
         <div>
           <table className="pr-table pr-table-lagen">

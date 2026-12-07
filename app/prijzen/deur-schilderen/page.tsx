@@ -44,7 +44,7 @@ const faqs: [string, string][] = [
   ],
   [
     "Zijn dit marktprijzen?",
-    "Nee. Het zijn de standaardtarieven waarmee een nieuw Calcuu-account start, excl. btw. Je past ze in de app aan naar je eigen prijzen.",
+    "Nee. Het zijn de standaardprijzen als je de app voor het eerst gebruikt, excl. btw. Je past ze in de app aan naar je eigen prijzen.",
   ],
   [
     "Hoe reken ik het deurkozijn mee?",
@@ -65,7 +65,7 @@ export default function DeurSchilderen() {
         <p className="lbl">Prijzen · binnen en buiten</p>
         <h1 className="big pr-h1 pr-h1-s">Deur schilderen:<br /><span className="acc">kosten per m²</span></h1>
         <p className="lead pr-intro">
-          Wat kost het schilderen van een deur? Kies het type, vul de maat in en zie direct de prijs. Gerekend zoals in de Calcuu-app.
+          Wat kost het schilderen van een deur? Kies het type, vul de maat in en zie direct de prijs. Gerekend zoals in de Calcuu-app. De prijzen zijn een voorbeeld: in de app pas je de prijs per m² en per m¹ altijd aan naar je eigen prijzen.
         </p>
       </section>
 
@@ -93,16 +93,16 @@ export default function DeurSchilderen() {
       <section className="wrap pr-sec pr-cols" aria-labelledby="tarief-h">
         <div>
           <p className="lbl">Voorbeeldtarieven</p>
-          <h2 id="tarief-h" className="big pr-h2">Tarieven<br />in de tool</h2>
+          <h2 id="tarief-h" className="big pr-h2">Standaard<br />prijzen</h2>
           <p className="pr-text">
-            Hiermee start een nieuw account in Calcuu. Geen marktprijs: in de app zet je je eigen prijzen.
+            Dit zijn de standaardprijzen als je de app voor het eerst gebruikt. Je past ze altijd aan naar je eigen prijzen.
           </p>
           <ul className="pr-points">
             <li>Een prijs voor 1 laag en voor 2 lagen.</li>
             <li>Binnen en buiten elk een eigen tarief.</li>
             <li>Alle tarieven pas je zelf aan.</li>
           </ul>
-          <p className="pr-link"><a href="/prijzen/schilderwerk-per-m2">Reken je per deur? Reken je stukprijs om naar m² →</a></p>
+          <p className="pr-link"><a href="/prijzen/schilderwerk-per-m2">Reken je zelf per stuk? Zet je stukprijs hier om naar m² of m¹ →</a></p>
         </div>
         <div>
           <table className="pr-table pr-table-lagen">

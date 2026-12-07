@@ -24,10 +24,10 @@ export const metadata: Metadata = {
 };
 
 const stappen: [string, string, string][] = [
-  ["01", "Uren op het project", "Met Uren registreren zet je je werkuren direct op het juiste project. Geen briefjes meer aan het eind van de week."],
-  ["02", "Collega's en zzp'ers", "Nodig je team uit via Mijn team. Iedereen schrijft zijn eigen uren op jouw projecten, ook ingehuurde zzp'ers."],
+  ["01", "Uren op het project", "Met Uren registreren zet je je werkuren direct op het juiste project. Geen gedoe met briefjes die kwijtraken aan het eind van de week."],
+  ["02", "Collega's en zzp'ers", "Nodig je team uit via Mijn team in de instellingen. Iedereen kan zijn eigen uren op jouw projecten invullen, ook ingehuurde zzp'ers."],
   ["03", "Uurlonen per medewerker", "Zet per medewerker wat een uur werk kost. Dan telt de app de arbeid mee in de kosten van het project."],
-  ["04", "Kostenoverzicht", "Per project zie je de uren en materialen bij elkaar. Download het overzicht als PDF of Excel."],
+  ["04", "Kostenoverzicht", "Per project zie je de uren en materialen die gebruikt zijn in één overzicht. Ook te downloaden als PDF of Excel."],
 ];
 
 const kosten: [string, string][] = [
@@ -74,7 +74,7 @@ export default function Urenregistratie() {
         <p className="lbl">Functies · uren</p>
         <h1 className="big pr-h1 pr-h1-s">Urenregistratie<br /><span className="acc">voor schilders</span></h1>
         <p className="lead pr-intro">
-          Uren bijhouden per project, voor jezelf en je collega's. Op de plek waar het werk gebeurt, niet achteraf uit je hoofd.
+          Houd je uren bij per project, voor jezelf en je collega's. Op het werk of thuis: je vergeet nooit meer je uren.
         </p>
       </section>
 
@@ -97,9 +97,9 @@ export default function Urenregistratie() {
       <section className="wrap pr-sec pr-cols" aria-labelledby="kost-h">
         <div>
           <p className="lbl">Wat het kost</p>
-          <h2 id="kost-h" className="big pr-h2">Uren in het<br />abonnement</h2>
+          <h2 id="kost-h" className="big pr-h2">Standaard<br />inbegrepen</h2>
           <p className="pr-text">
-            Urenregistratie zit in het standaardabonnement. Je betaalt alleen extra voor elke medewerker boven jij en 2 collega's die in die maand uren boekt.
+            Urenregistratie zit standaard in het abonnement, voor jezelf en 2 collega's. Voor elke extra medewerker betaal je € 5 in de maand.
           </p>
           <ul className="pr-points">
             <li>14 dagen gratis proberen.</li>

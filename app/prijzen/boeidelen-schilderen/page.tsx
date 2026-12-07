@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SubPage } from "@/components/SubPage";
 import BoeideelTool from "@/components/prijzen/BoeideelTool";
 import { eur } from "@/lib/kozijn-tarieven";
-import { LIJST, LIJST_TYPES } from "@/lib/tarieven";
+import { LIJST, LIJST_TYPES, BOEIDEEL_M1 } from "@/lib/tarieven";
 import { SITE_URL } from "@/lib/site";
 import "../prijzen.css";
 
@@ -26,24 +26,22 @@ export const metadata: Metadata = {
   },
 };
 
-const b = LIJST.boeideel;
-const perM1Boeideel = (b.hoogteCm / 100) * b.l2;
 
 const factors: [string, string, string][] = [
-  ["01", "Lengte", "Meet de lengte langs de dakrand. Heb je meerdere gelijke lijsten, zoals voor- en achtergevel, dan tel je ze als aantal."],
-  ["02", "Hoogte, of hoogte + diepte", "Bij een boeideel meet je de hoogte. Bij een gootlijst met overstek tel je hoogte en diepte op: die schilder je allebei."],
-  ["03", "Soort lijst", "Een gootlijst met klossen of een geprofileerde gootlijst is meer werk dan een vlak boeideel. Elk heeft een eigen tarief per m²."],
-  ["04", "Van m² naar meter", "Calcuu rekent per m². Deel het totaal door de lengte en je hebt de prijs per strekkende meter, voor precies deze hoogte."],
+  ["01", "Lengte", "Meet de lengte langs de dakrand. Heb je meerdere gelijke lijsten met dezelfde lengte, dan vul je die in als aantal."],
+  ["02", "Hoogte, of hoogte + diepte", "Bij een boeideel meet je de hoogte. Bij een gootlijst met overstek meet je hoogte en diepte."],
+  ["03", "Type lijst", "Een gootlijst met klossen of een geprofileerde gootlijst is meer werk dan een vlak boeideel. Elke lijst heeft zijn eigen tarief."],
+  ["04", "Per meter of per m²", "Een boeideel tot 30 cm reken je per strekkende meter. Boeidelen en gootlijsten boven de 30 cm reken je per m²."],
 ];
 
 const faqs: [string, string][] = [
   [
     "Wat kost boeidelen schilderen per meter?",
-    `Met de standaardtarieven in Calcuu kost een boeideel van ${b.hoogteCm} cm hoog, 2 lagen, ${eur(perM1Boeideel)} per strekkende meter, excl. btw. Is het boeideel hoger, dan stijgt de prijs per meter mee.`,
+    `Met de standaardprijzen in de Calcuu-app kost een boeideel tot 30 cm hoog, 2 lagen, ${eur(BOEIDEEL_M1.l2)} per strekkende meter, excl. btw. Is het boeideel hoger dan 30 cm, dan reken je per m².`,
   ],
   [
-    "Waarom rekent Calcuu boeidelen per m²?",
-    "Omdat boeidelen en gootlijsten niet overal even hoog zijn. Per m² telt de hoogte mee, zodat een brede gootlijst vanzelf meer kost dan een smal boeideel van dezelfde lengte.",
+    "Wanneer reken je per meter en wanneer per m²?",
+    "Een boeideel tot 30 cm reken je per strekkende meter. Boeidelen en gootlijsten boven de 30 cm reken je per m², zodat een brede lijst vanzelf meer kost dan een smalle van dezelfde lengte.",
   ],
   [
     "Wat is het verschil tussen een boeideel en een gootlijst?",
@@ -51,7 +49,7 @@ const faqs: [string, string][] = [
   ],
   [
     "Zijn dit marktprijzen?",
-    "Nee. Het zijn de standaardtarieven waarmee een nieuw Calcuu-account start, excl. btw. Je past ze in de app aan naar je eigen prijzen.",
+    "Nee. Het zijn de standaardprijzen als je de app voor het eerst gebruikt, excl. btw. Je past ze altijd aan naar je eigen prijzen.",
   ],
 ];
 
@@ -68,7 +66,7 @@ export default function BoeidelenSchilderen() {
         <p className="lbl">Prijzen · buitenwerk</p>
         <h1 className="big pr-h1 pr-h1-s">Boeidelen schilderen:<br /><span className="acc">prijs per meter</span></h1>
         <p className="lead pr-intro">
-          Wat kost het schilderen van boeidelen of een gootlijst? Kies de soort, vul lengte en hoogte in en zie de prijs per meter. Gerekend zoals in de Calcuu-app.
+          Wat kost het schilderen van boeidelen of een gootlijst? Kies het type boeideel of gootlijst, vul lengte en hoogte in en zie de prijs per meter. Gerekend zoals in de Calcuu-app. De prijzen zijn een voorbeeld: in de app pas je de prijs per m² en per m¹ altijd aan naar je eigen prijzen.
         </p>
       </section>
 
@@ -96,13 +94,13 @@ export default function BoeidelenSchilderen() {
       <section className="wrap pr-sec pr-cols" aria-labelledby="tarief-h">
         <div>
           <p className="lbl">Voorbeeldtarieven</p>
-          <h2 id="tarief-h" className="big pr-h2">Tarieven<br />in de tool</h2>
+          <h2 id="tarief-h" className="big pr-h2">Standaard<br />prijzen</h2>
           <p className="pr-text">
-            Hiermee start een nieuw account in Calcuu. Geen marktprijs: in de app zet je je eigen prijzen.
+            Dit zijn de standaardprijzen als je de app voor het eerst gebruikt. Je past ze altijd aan naar je eigen prijzen.
           </p>
           <ul className="pr-points">
             <li>Een prijs voor 1 laag en voor 2 lagen.</li>
-            <li>Per m², zodat de hoogte meetelt.</li>
+            <li>Boeideel tot 30 cm per meter, daarboven per m².</li>
             <li>Alle tarieven pas je zelf aan.</li>
           </ul>
           <p className="pr-link"><a href="/prijzen/kozijn-schilderen">Kozijn schilderen: prijs per meter →</a></p>
@@ -110,11 +108,12 @@ export default function BoeidelenSchilderen() {
         <div>
           <table className="pr-table pr-table-lagen">
             <thead>
-              <tr><th scope="col">Per m²</th><th scope="col">1 laag</th><th scope="col">2 lagen</th></tr>
+              <tr><th scope="col">Boeidelen en gootlijsten</th><th scope="col">1 laag</th><th scope="col">2 lagen</th></tr>
             </thead>
             <tbody>
+              <tr><td>{BOEIDEEL_M1.label} <span className="eh">per m¹</span></td><td>{eur(BOEIDEEL_M1.l1)}</td><td>{eur(BOEIDEEL_M1.l2)}</td></tr>
               {LIJST_TYPES.map((k) => (
-                <tr key={k}><td>{LIJST[k].label}</td><td>{eur(LIJST[k].l1)}</td><td>{eur(LIJST[k].l2)}</td></tr>
+                <tr key={k}><td>{LIJST[k].label}{k === "boeideel" ? " boven 30 cm" : ""} <span className="eh">per m²</span></td><td>{eur(LIJST[k].l1)}</td><td>{eur(LIJST[k].l2)}</td></tr>
               ))}
             </tbody>
           </table>
@@ -128,7 +127,7 @@ export default function BoeidelenSchilderen() {
             <p className="lbl">In de app</p>
             <h2 id="app-h" className="big pr-h2">Op locatie<br />uitgerekend.</h2>
             <p>
-              In Calcuu neem je het buitenwerk per gevel op. Kies de soort lijst, vul de maat en het aantal in, en de app rekent met jouw tarieven. Alles komt in één offerte.
+              In Calcuu neem je het buitenwerk per gevel op. Kies het type lijst, vul de maat en het aantal in, en de app rekent met jouw tarieven. Alles komt in één offerte.
             </p>
             <a href="/app" className="btn">Probeer 14 dagen gratis <span aria-hidden="true">→</span></a>
             <p className="pr-note">Geen creditcard nodig.</p>

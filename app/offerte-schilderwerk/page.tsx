@@ -68,7 +68,7 @@ export default function OfferteSchilderwerk() {
         <p className="lbl">Functies · offerte</p>
         <h1 className="big pr-h1 pr-h1-s">Offerte schilderwerk<br /><span className="acc">op locatie</span></h1>
         <p className="lead pr-intro">
-          Je staat bij de klant en hebt alles gezien. Met Calcuu maak je de offerte daar af en verstuur je hem meteen. Minder avondwerk.
+          Je staat bij de klant en hebt alles gezien. Met de Calcuu-app maak je de offerte daar af en verstuur je hem meteen. Minder avondwerk.
         </p>
       </section>
 
