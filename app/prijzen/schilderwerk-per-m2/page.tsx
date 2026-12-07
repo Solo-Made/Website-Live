@@ -127,6 +127,7 @@ export default function SchilderwerkPerM2() {
             <a href="/app" className="btn">Probeer 14 dagen gratis <span aria-hidden="true">→</span></a>
             <p className="pr-note">Geen creditcard nodig.</p>
             <p className="pr-link pr-link-licht"><a href="/prijzen/kozijn-schilderen">Kozijn schilderen: prijs per meter berekenen →</a></p>
+            <p className="pr-link pr-link-licht"><a href="/prijzen">Alle prijzen voor schilderwerk →</a></p>
           </div>
           <div className="pr-app-shot">
             <img
