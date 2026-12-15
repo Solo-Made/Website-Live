@@ -195,7 +195,7 @@
 
 /* Price */
 .price-grid { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 64px; align-items: center; }
-.price-num { margin: 24px 0 0; font-family: var(--mono); font-size: 240px; font-weight: 500; line-height: .85; letter-spacing: -.07em; }
+.price-num { margin: 24px 0 0; font-family: var(--mono); font-size: min(240px, 14.5vw); font-weight: 500; line-height: .85; letter-spacing: -.07em; }
 .price-grid h2 { margin-top: 28px; font-size: clamp(48px, 5vw, 72px); }
 .price-h span { display: inline-block; }
 .price-h .allin { font-size: 1.75em; line-height: .86; margin-top: .04em; }
@@ -208,7 +208,7 @@
 .price-foot { margin: 18px 4px 0; font-size: 14px; line-height: 1.55; font-style: italic; color: #767676; }
 @media (max-width: 860px) {
   .price-grid { grid-template-columns: minmax(0,1fr); gap: 28px; }
-  .price-num { margin-top: 14px; font-size: 128px; }
+  .price-num { margin-top: 14px; font-size: min(128px, 30vw); }
   .price-grid h2 { margin-top: 16px; font-size: 40px; }
   .price-sub { margin-top: 14px; font-size: 16px; }
   .price-card { padding: 24px; border-radius: 20px; }
@@ -289,12 +289,14 @@
 .pt-switch button { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: var(--sub); cursor: pointer; }
 .pt-switch button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(26,26,46,.12); }
 .pt-badge { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--spring); }
-.pt-row { display: flex; align-items: baseline; gap: 24px; }
-.pt-old { font-family: var(--mono); font-size: 88px; font-weight: 500; letter-spacing: -.05em; color: #A6A6B2; text-decoration-thickness: 6px; text-decoration-color: #A6A6B2; }
+.pt-row { display: flex; align-items: baseline; gap: 24px; min-width: 0; }
+.pt-old { font-family: var(--mono); font-size: min(88px, 5.3vw); font-weight: 500; letter-spacing: -.05em; color: #A6A6B2; text-decoration-thickness: 6px; text-decoration-color: #A6A6B2; }
 .pt-save { color: var(--spring); font-weight: 600; }
 .pt-hint { padding: 0; border: 0; background: none; font: inherit; color: var(--spring); text-decoration: underline; cursor: pointer; }
 @media (max-width: 860px) {
   .pt-switch button { height: 36px; padding: 0 14px; font-size: 14px; }
   .pt-row { gap: 14px; }
-  .pt-old { font-size: 52px; text-decoration-thickness: 4px; }
+  .pt-old { font-size: min(52px, 12vw); text-decoration-thickness: 4px; }
 }
+.price-card li svg { flex-shrink: 0; }
+@media (max-width: 359px) { .m-bottom { grid-template-columns: 1fr; } .m-bottom span { display: none; } }
