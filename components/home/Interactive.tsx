@@ -22,6 +22,7 @@ export function HomeShell({ children }: { children: React.ReactNode }) {
   const [video, setVideo] = useState<number | null>(null);
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [ctaInView, setCtaInView] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -29,6 +30,19 @@ export function HomeShell({ children }: { children: React.ReactNode }) {
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
+  }, []);
+
+  // Verberg de vaste knop onderin zolang een eigen proefknop (prijs, download) in beeld is.
+  useEffect(() => {
+    const els = ["prijs", "download"].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    if (!els.length || typeof IntersectionObserver === "undefined") return;
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      setCtaInView(visible.size > 0);
+    }, { rootMargin: "0px 0px -15% 0px" });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
@@ -51,7 +65,7 @@ export function HomeShell({ children }: { children: React.ReactNode }) {
 
   return (
     <HomeCtx.Provider value={{ play, openMenu }}>
-      <div className={scrolled && !menu ? "m-on" : undefined}>
+      <div className={[scrolled && !menu ? "m-on" : "", ctaInView ? "m-cta-hide" : ""].join(" ").trim() || undefined}>
         {children}
 
         <header className="m-top" aria-hidden={!scrolled}>
@@ -62,8 +76,8 @@ export function HomeShell({ children }: { children: React.ReactNode }) {
             <MenuIcon />
           </button>
         </header>
-        <div className="m-bottom" aria-hidden={!scrolled}>
-          <a href="#download" className="btn" tabIndex={scrolled ? 0 : -1}>Probeer 14 dagen gratis</a>
+        <div className="m-bottom" aria-hidden={!scrolled || ctaInView}>
+          <a href="#download" className="btn" tabIndex={scrolled && !ctaInView ? 0 : -1}>Probeer 14 dagen gratis</a>
           <span>Geen creditcard nodig</span>
         </div>
       </div>
