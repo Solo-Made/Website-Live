@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { HomeShell, MenuButton, PlayHero, PlayCard, Chapter } from "@/components/home/Interactive";
 import KozijnDemo from "@/components/home/KozijnDemo";
+import PriceToggle from "@/components/home/PriceToggle";
 import { APP_STORE_URL, PLAY_STORE_URL, COMPANY, FAQS, SITE_URL } from "@/lib/site";
 import "./home.css";
 
@@ -52,8 +53,8 @@ const ld = [
     url: SITE_URL,
     installUrl: [APP_STORE_URL, PLAY_STORE_URL],
     offers: [
-      { "@type": "Offer", price: "35.00", priceCurrency: "EUR", description: "Per maand, excl. btw. 14 dagen gratis proberen." },
-      { "@type": "Offer", price: "300.00", priceCurrency: "EUR", description: "Per jaar, excl. btw." },
+      { "@type": "Offer", price: "45.00", priceCurrency: "EUR", description: "Per maand, excl. btw. 14 dagen gratis proberen." },
+      { "@type": "Offer", price: "420.00", priceCurrency: "EUR", description: "Per jaar (€ 35 per maand), excl. btw." },
     ],
     publisher: { "@type": "Organization", name: "Calcuu", url: SITE_URL },
   },
@@ -254,12 +255,7 @@ export default function Home() {
         {/* Prijs */}
         <section id="prijs" className="wrap sec">
           <div className="price-grid">
-            <div>
-              <p className="lbl">Prijs</p>
-              <p className="price-num">€35</p>
-              <h2 className="big price-h"><span>Per maand</span><br /><span className="acc allin">All-in</span></h2>
-              <p className="price-sub">Excl. btw. Of €300 per jaar. Opzeggen wanneer je wilt.</p>
-            </div>
+            <PriceToggle />
             <div>
               <div className="price-card">
                 <ul>{included.map((i) => <li key={i}><Check />{i}</li>)}</ul>

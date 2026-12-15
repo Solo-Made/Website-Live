@@ -31,8 +31,8 @@ const stappen: [string, string, string][] = [
 ];
 
 const kosten: [string, string][] = [
-  ["Abonnement, per maand", "€ 35"],
-  ["Of per jaar", "€ 300"],
+  ["Abonnement, per maand", "€ 45"],
+  ["Of per jaar", "€ 420 (€ 35 per maand)"],
   ["Jij en 2 collega's", "Inbegrepen"],
   ["Elke extra medewerker", "€ 5 p/m"],
 ];
@@ -45,7 +45,7 @@ const links: [string, string][] = [
 const faqs: [string, string][] = [
   [
     "Wat kost urenregistratie in Calcuu?",
-    "Urenregistratie zit in het abonnement van € 35 per maand excl. btw, voor jou en 2 collega's. Elke extra medewerker die in een maand uren boekt kost € 5 per maand.",
+    "Urenregistratie zit in het abonnement van € 45 per maand, of € 35 per maand bij jaarbetaling (excl. btw), voor jou en 2 collega's. Elke extra medewerker die in een maand uren boekt kost € 5 per maand.",
   ],
   [
     "Kunnen zzp'ers die ik inhuur ook uren schrijven?",

@@ -282,3 +282,18 @@
   .vmodal video { width: 100%; aspect-ratio: 9/16; border-radius: 0; }
   .vmodal .close { top: 16px; right: 16px; width: 48px; height: 48px; }
 }
+
+/* Prijs: schakelaar maand/jaar */
+.pt-switch { display: inline-flex; gap: 4px; margin-top: 20px; padding: 4px; border-radius: 999px; background: #EFEFF3; }
+.pt-switch button { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: var(--sub); cursor: pointer; }
+.pt-switch button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(26,26,46,.12); }
+.pt-badge { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--spring); }
+.pt-row { display: flex; align-items: baseline; gap: 24px; }
+.pt-old { font-family: var(--mono); font-size: 88px; font-weight: 500; letter-spacing: -.05em; color: #A6A6B2; text-decoration-thickness: 6px; text-decoration-color: #A6A6B2; }
+.pt-save { color: var(--spring); font-weight: 600; }
+.pt-hint { padding: 0; border: 0; background: none; font: inherit; color: var(--spring); text-decoration: underline; cursor: pointer; }
+@media (max-width: 860px) {
+  .pt-switch button { height: 36px; padding: 0 14px; font-size: 14px; }
+  .pt-row { gap: 14px; }
+  .pt-old { font-size: 52px; text-decoration-thickness: 4px; }
+}
